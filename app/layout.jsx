@@ -1,9 +1,12 @@
 import "./globals.css";
+import { PAGES, SITE_URL } from "../lib/seo";
 
 export const metadata = {
-  title: "Dr.Ink Tattoos",
-  description:
-    "Fine-line tattoos by Dr.Ink in Nairobi and Kericho. Custom floral, script and minimal pieces. Book online with a 20% M-Pesa deposit.",
+  // Each page sets its own title and description, see lib/seo.js.
+  metadataBase: new URL(SITE_URL),
+  title: PAGES.home.title,
+  description: PAGES.home.description,
+  verification: { google: process.env.GOOGLE_SITE_VERIFICATION },
 };
 
 export const viewport = {
@@ -14,7 +17,7 @@ export const viewport = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
+    <html lang="en-KE">
       <head>
         {/* Fonts — reproduced exactly from the original artifact <head> */}
         <link rel="preconnect" href="https://fonts.googleapis.com" />
